@@ -1,0 +1,15 @@
+# Local MongoDB for development:  docker compose up -d mongo
+# Then set in backend/.env:
+#   USE_IN_MEMORY_DB=false
+#   MONGODB_URI=mongodb://127.0.0.1:27017/splitwise-pro
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
